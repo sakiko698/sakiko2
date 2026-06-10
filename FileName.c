@@ -1,5 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include <stdio.h>
+#include <stdio.h>	//go!
 #include <string.h>//123
 #include <stdlib.h>
 
