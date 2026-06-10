@@ -1,6 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
-#include <string.h>
+#include <string.h>//123
 #include <stdlib.h>
 
 typedef struct {
@@ -11,7 +11,7 @@ typedef struct {
 void deposit(void);
 void withdra(void);
 
-//ƒOƒ[ƒoƒ‹•Ï”
+//ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°
 int total = 0;
 int count;
 Money money[10];
@@ -22,19 +22,19 @@ int main(void) {
 	
 	char selection[10];
 
-	printf("************’™‹à” @ƒVƒ…ƒ~ƒŒ[ƒVƒ‡ƒ“@ƒ\ƒtƒgƒEƒFƒA************\n");
+	printf("************è²¯é‡‘ç®±ã€€ã‚·ãƒ¥ãƒŸãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã€€ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢************\n");
 	while (1) {
 		
 		fopen_s(&fp, "bank.csv", "r");
 		if (fp == NULL) {
-			perror("ƒtƒ@ƒCƒ‹‚ğŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½\n");
+			perror("ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã‘ã¾ã›ã‚“ã§ã—ãŸ\n");
 			return;
 		}
 
 		total = 0;
 		count = 0;
 		if (fp != NULL) {
-			//ƒtƒ@ƒCƒ‹‚Ì’†g‚ğ\‘¢‘Ì‚ÉŠi”[
+			//ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸­èº«ã‚’æ§‹é€ ä½“ã«æ ¼ç´
 			while (fscanf_s(fp, "%d,%d", &money[count].denomination, &money[count].sheets_num) == 2) {
 				total += money[count].denomination * money[count].sheets_num;
 				count++;
@@ -42,10 +42,10 @@ int main(void) {
 		}
 		fclose(fp);
 		
-		printf("Œ»İ‚Ì’™‹àŠz‚ÍA%d‰~‚Å‚·B", total);
+		printf("ç¾åœ¨ã®è²¯é‡‘é¡ã¯ã€%då††ã§ã™ã€‚", total);
 		printf("\n");
 		printf("\n");
-		printf("1.“ü‹àw¦  2.o‹àw¦  ‘I‘ğ‚µ‚Ä‚­‚¾‚³‚¢B\n");
+		printf("1.å…¥é‡‘æŒ‡ç¤º  2.å‡ºé‡‘æŒ‡ç¤º  é¸æŠã—ã¦ãã ã•ã„ã€‚\n");
 		printf(">");
 		fgets(selection, sizeof(selection), stdin);
 
@@ -55,13 +55,13 @@ int main(void) {
 		else if (strcmp(selection, "2\n") == 0) {
 			withdra();
 		}
-		//ˆø”‚É•¶š—ñ“ü—Í‚µ‚Ä“ñ‚Â‚Ì•¶š—ñ‚ª“™‚µ‚©‚Á‚½‚ç0‚ğo—Í
+		//å¼•æ•°ã«æ–‡å­—åˆ—å…¥åŠ›ã—ã¦äºŒã¤ã®æ–‡å­—åˆ—ãŒç­‰ã—ã‹ã£ãŸã‚‰0ã‚’å‡ºåŠ›
 		else if(strcmp(selection, "@C\n") == 0){
-			printf("I—¹‚µ‚Ü‚·B");
+			printf("çµ‚äº†ã—ã¾ã™ã€‚");
 			
 		}
 		else {
-			printf("ƒGƒ‰[‚ªo‚Ü‚µ‚½B");
+			printf("ã‚¨ãƒ©ãƒ¼ãŒå‡ºã¾ã—ãŸã€‚");
 		}
 	}
 	return 0;
@@ -76,27 +76,27 @@ void deposit(void) {
 	int i = 0;
 	
 	
-	printf("’™‹à‚·‚é‹àíA–‡”‚ğw’è‚µ‚Ä‚­‚¾‚³‚¢B—áF100,3\n");
+	printf("è²¯é‡‘ã™ã‚‹é‡‘ç¨®ã€æšæ•°ã‚’æŒ‡å®šã—ã¦ãã ã•ã„ã€‚ä¾‹ï¼š100,3\n");
 	printf(">");
-	//fgets‚Í‰üs‚ğó‚¯æ‚ç‚È‚¢‚©‚çfgets‚Åó‚¯æ‚Á‚Ä‚©‚ç•ª‰ğ‚·‚é
+	//fgetsã¯æ”¹è¡Œã‚’å—ã‘å–ã‚‰ãªã„ã‹ã‚‰fgetsã§å—ã‘å–ã£ã¦ã‹ã‚‰åˆ†è§£ã™ã‚‹
 	fgets(siji, sizeof(siji),stdin);
 	sscanf_s(siji,"%d%*[,]%d", &coin, &num);
-	printf("%d‰~‚ğ%d–‡’™‹à‚µ‚Ü‚·B", coin, num);
+	printf("%då††ã‚’%dæšè²¯é‡‘ã—ã¾ã™ã€‚", coin, num);
 	
 	
 	//fp = fopen("bank.csv", "r");
 	fopen_s(&fp, "bank.csv", "r");
 	if (fp == NULL) {
-		perror("ƒtƒ@ƒCƒ‹‚ğŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½\n");
+		perror("ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã‘ã¾ã›ã‚“ã§ã—ãŸ\n");
 		return;
 	}
 
 	count = 0;
 	if (fp != NULL) {
-		//ƒtƒ@ƒCƒ‹‚Ì’†g‚ğ\‘¢‘Ì‚ÉŠi”[
+		//ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸­èº«ã‚’æ§‹é€ ä½“ã«æ ¼ç´
 		while (fscanf_s(fp, "%d,%d", &money[count].denomination, &money[count].sheets_num) == 2) {
 			//printf("---%d,%d\n", money[j].denomination, money[j].sheets_num);
-			//‹àí“¯‚¶‚¾‚Á‚½‚çcount++‚µ‚È‚¢
+			//é‡‘ç¨®åŒã˜ã ã£ãŸã‚‰count++ã—ãªã„
 			if (money[count].denomination != coin) {
 				count++;
 			}
@@ -109,7 +109,7 @@ void deposit(void) {
 	fclose(fp);
 	
 	
-	//“¯‚¶‹àí‚ª‚ ‚ê‚Î‰ÁZ
+	//åŒã˜é‡‘ç¨®ãŒã‚ã‚Œã°åŠ ç®—
 	int found = 0;
 	
 	for (int j = 0; j < 10; j++) {
@@ -123,7 +123,7 @@ void deposit(void) {
 		
 	}
 
-	//V‚µ‚¢‹àí
+	//æ–°ã—ã„é‡‘ç¨®
 	if (found == 0) {
 		money[count].denomination = coin;
 		money[count].sheets_num = num;
@@ -132,16 +132,16 @@ void deposit(void) {
 	}
 
 
-	//\‘¢‘Ì‚Ì’†g‚ğƒtƒ@ƒCƒ‹‚É‘‚«‚İ
-	//ã‘‚«•Û‘¶
-	//w‚Í’†g‘SÁ‚µa‚Í’Ç‹La’Ç‰Á
+	//æ§‹é€ ä½“ã®ä¸­èº«ã‚’ãƒ•ã‚¡ã‚¤ãƒ«ã«æ›¸ãè¾¼ã¿
+	//ä¸Šæ›¸ãä¿å­˜
+	//wã¯ä¸­èº«å…¨æ¶ˆã—aã¯è¿½è¨˜aè¿½åŠ 
 	fp = fopen("bank.csv", "w");
 	if (fp == NULL) {
-		perror("ƒtƒ@ƒCƒ‹‚ğŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½");
+		perror("ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã‘ã¾ã›ã‚“ã§ã—ãŸ");
 		return;
 	}
 	
-	// \‘¢‘Ì‚Ìƒf[ƒ^‚ğƒtƒ@ƒCƒ‹‚ÉŠi”[
+	// æ§‹é€ ä½“ã®ãƒ‡ãƒ¼ã‚¿ã‚’ãƒ•ã‚¡ã‚¤ãƒ«ã«æ ¼ç´
 	for (int j = 0; j <= count; j++) {
 		fprintf(fp, "%d,%d\n",money[j].denomination,money[j].sheets_num);
 	}
@@ -151,7 +151,7 @@ void deposit(void) {
 	
 
 
-	//// ‘®‚ğw’è‚µ‚Ä‘‚«‚İ
+	//// æ›¸å¼ã‚’æŒ‡å®šã—ã¦æ›¸ãè¾¼ã¿
 	//fprintf(fp, "%d", denomination);
 	//fprintf(fp, "%d\n", sheets_num);
 
@@ -160,17 +160,17 @@ void deposit(void) {
 
 void withdra(void) {
 	FILE* fp;
-	// ƒtƒ@ƒCƒ‹‚Ì’†g‚ğíœ‚ğÀs
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸­èº«ã‚’å‰Šé™¤ã‚’å®Ÿè¡Œ
 	//fp = fopen("bank.csv", "w");
 	fopen_s(&fp,"bank.csv", "w");
 	
 	if (fp == NULL) {
-		perror("ƒtƒ@ƒCƒ‹‚ğŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½");
+		perror("ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã‘ã¾ã›ã‚“ã§ã—ãŸ");
 		return;
 	}
-	// ‚·‚®•Â‚¶‚éi‹óƒtƒ@ƒCƒ‹‚Æ‚µ‚Ä•Û‘¶‚³‚ê‚éj
+	// ã™ãé–‰ã˜ã‚‹ï¼ˆç©ºãƒ•ã‚¡ã‚¤ãƒ«ã¨ã—ã¦ä¿å­˜ã•ã‚Œã‚‹ï¼‰
 	fclose(fp);
 
-	printf("ƒtƒ@ƒCƒ‹‚Ì’†g‚ğíœ‚µ‚Ü‚µ‚½B");
+	printf("ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸­èº«ã‚’å‰Šé™¤ã—ã¾ã—ãŸã€‚");
 	return 0;
 }
